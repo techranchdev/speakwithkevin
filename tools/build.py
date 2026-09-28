@@ -1040,7 +1040,7 @@ built.append(page("campfire/index.html",
         <ul class="list">
           <li>Once a month, second Wednesday</li>
           <li>Free</li>
-          <li>Questions about a campfire go to <a href="mailto:admin@techranchaustin.com">admin@techranchaustin.com</a></li>
+          <li>Questions about a campfire go to <a href="mailto:start@techranchaustin.com">start@techranchaustin.com</a></li>
           <li>If you want to keep going afterwards, that\'s what the <a href="https://techranchaustin.com/programs/ventureoutfitter/">Venture Outfitter cohort</a> is</li>
         </ul>
       </div>
