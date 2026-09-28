@@ -61,7 +61,7 @@ Set these in Vercel → Settings → Environment Variables:
 | Variable | Required | Notes |
 | --- | --- | --- |
 | `RESEND_API_KEY` | Yes | From resend.com/api-keys |
-| `BOOKING_INBOX` | No | Defaults to `admin@techranchaustin.com` |
+| `BOOKING_INBOX` | No | Defaults to `start@techranchaustin.com` |
 | `BOOKING_FROM` | No | Must be a verified Resend sender. Defaults to `bookings@techranchaustin.com` |
 | `HUBSPOT_TOKEN` | No | Private app access token. Without it the HubSpot step is skipped and email still works |
 | `HUBSPOT_PIPELINE` | No | Pipeline **name** or id. Blank picks whichever contains the named stage |
@@ -110,7 +110,7 @@ emailed only.
 
 `techranchaustin.com` must be verified as a sending domain in Resend, which
 means adding DNS records. Until `RESEND_API_KEY` exists the form fails
-politely — it shows an error pointing people at `admin@techranchaustin.com`
+politely — it shows an error pointing people at `start@techranchaustin.com`
 and writes the enquiry to the function logs, so nothing is lost.
 
 The plain-text email body is deliberately formatted as `Label: value`, one

@@ -212,15 +212,15 @@
       if (res.ok) {
         form.hidden = true;
         status.className = 'alert alert-ok';
-        status.textContent = "Thank you — that's with us. You'll hear back within a few days. If it's urgent, email admin@techranchaustin.com directly.";
+        status.textContent = "Thank you — that's with us. You'll hear back within a few days. If it's urgent, email start@techranchaustin.com directly.";
         status.focus();
       } else {
         status.className = 'alert';
-        status.textContent = (out && out.error) || 'Something went wrong sending that. Please email admin@techranchaustin.com instead — it reaches the same place.';
+        status.textContent = (out && out.error) || 'Something went wrong sending that. Please email start@techranchaustin.com instead — it reaches the same place.';
       }
     } catch (err) {
       status.className = 'alert';
-      status.textContent = 'That could not be sent — you may be offline. Please email admin@techranchaustin.com instead.';
+      status.textContent = 'That could not be sent — you may be offline. Please email start@techranchaustin.com instead.';
     } finally {
       submit.disabled = false;
       submit.textContent = original;

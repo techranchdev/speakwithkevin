@@ -20,7 +20,7 @@
  *
  * Environment variables (Vercel → Settings → Environment Variables):
  *   RESEND_API_KEY       required for email. From resend.com/api-keys
- *   BOOKING_INBOX        optional. Defaults to admin@techranchaustin.com
+ *   BOOKING_INBOX        optional. Defaults to start@techranchaustin.com
  *   BOOKING_FROM         optional. Must be a verified Resend sender.
  *   HUBSPOT_TOKEN        optional. Private app access token. Without it the
  *                        HubSpot step is skipped silently and email still works.
@@ -35,7 +35,7 @@
  * time parsing it. Don't prettify it without checking that first.
  */
 
-const INBOX = process.env.BOOKING_INBOX || "admin@techranchaustin.com";
+const INBOX = process.env.BOOKING_INBOX || "start@techranchaustin.com";
 const FROM = process.env.BOOKING_FROM || "Speak With Kevin <bookings@techranchaustin.com>";
 
 const HS = "https://api.hubapi.com";
@@ -360,7 +360,7 @@ module.exports = async function handler(req, res) {
     console.error("RESEND_API_KEY is not set. Enquiry received but not emailed:\n" + text);
     return res
       .status(500)
-      .json({ error: "We couldn't send that just now. Please email admin@techranchaustin.com." });
+      .json({ error: "We couldn't send that just now. Please email start@techranchaustin.com." });
   }
 
   try {
@@ -386,14 +386,14 @@ module.exports = async function handler(req, res) {
       console.error("Enquiry that failed to send:\n" + text);
       return res
         .status(502)
-        .json({ error: "We couldn't send that just now. Please email admin@techranchaustin.com." });
+        .json({ error: "We couldn't send that just now. Please email start@techranchaustin.com." });
     }
   } catch (err) {
     console.error("Send failed:", err);
     console.error("Enquiry that failed to send:\n" + text);
     return res
       .status(502)
-      .json({ error: "We couldn't send that just now. Please email admin@techranchaustin.com." });
+      .json({ error: "We couldn't send that just now. Please email start@techranchaustin.com." });
   }
 
   // ── 2. HubSpot, best-effort ────────────────────────────────────────────
