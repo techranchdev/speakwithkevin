@@ -12,8 +12,9 @@
  * 2. Key events, sent to GA4 when it is installed (window.gtag exists):
  *      book_click        any click on a link to /book
  *      voice_note_click  any click to cv.chat (Carbon Voice)
- *      outbound_click    any other link that leaves the site
  *      generate_lead     fired by the /book form on a successful send
+ *    Other outbound clicks, scrolls and page views come from GA4's own
+ *    enhanced measurement, so they are not duplicated here.
  *    If GA4 isn't installed, every call quietly does nothing.
  */
 (function () {
@@ -76,8 +77,6 @@
         window.swkTrack("book_click", { link_text: label, page: from });
       } else if (/(^|\.)cv\.chat$/.test(url.hostname)) {
         window.swkTrack("voice_note_click", { link_text: label, page: from });
-      } else if (/^https?:$/.test(url.protocol) && url.hostname !== location.hostname) {
-        window.swkTrack("outbound_click", { link_url: url.href, link_text: label, page: from });
       }
     },
     true

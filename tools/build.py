@@ -18,7 +18,7 @@ YEAR = "2026"
 # ── analytics ────────────────────────────────────────────────────────────────
 # GA4 measurement id ("G-XXXXXXX"). Leave blank to switch GA4 off; the rest of
 # the site, including analytics.js, keeps working either way.
-GA_ID = ""
+GA_ID = "G-R1CDRD8M0S"
 # HubSpot tracking code for the Tech Ranch portal (hub 1639222, NA2 region).
 # Ties site visits to HubSpot contacts. Blank switches it off.
 HUBSPOT_PORTAL = "1639222"
