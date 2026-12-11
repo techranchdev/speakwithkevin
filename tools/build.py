@@ -15,6 +15,31 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "Kevin Koym"
 YEAR = "2026"
 
+# ── analytics ────────────────────────────────────────────────────────────────
+# GA4 measurement id ("G-XXXXXXX"). Leave blank to switch GA4 off; the rest of
+# the site, including analytics.js, keeps working either way.
+GA_ID = ""
+# HubSpot tracking code for the Tech Ranch portal (hub 1639222, NA2 region).
+# Ties site visits to HubSpot contacts. Blank switches it off.
+HUBSPOT_PORTAL = "1639222"
+HUBSPOT_SCRIPT_HOST = "js-na2.hs-scripts.com"
+
+
+def analytics_head():
+    out = []
+    if GA_ID:
+        out.append(f"""<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){{dataLayer.push(arguments);}}
+gtag('js', new Date());
+gtag('config', '{GA_ID}');
+</script>""")
+    if HUBSPOT_PORTAL:
+        out.append(f'<script id="hs-script-loader" async defer src="https://{HUBSPOT_SCRIPT_HOST}/{HUBSPOT_PORTAL}.js"></script>')
+    out.append('<script src="/analytics.js" defer></script>')
+    return "\n".join(out)
+
 # ── shell ────────────────────────────────────────────────────────────────────
 
 NAV = """
@@ -55,6 +80,7 @@ SHELL = """<!DOCTYPE html>
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <script src="/support.js"></script>
+{analytics}
 </head>
 <body>
 <x-dc>
@@ -90,6 +116,7 @@ def page(path, title, desc, body, active=None, extra=""):
     html = SHELL.format(
         title=title, desc=desc, body=body.strip(),
         nav=NAV.format(**keys).strip(), footer=FOOTER.strip(), extra=extra,
+        analytics=analytics_head(),
     )
     out = ROOT / path
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -720,6 +747,10 @@ BOOK_SCRIPT = """
 
     var data = {};
     new FormData(form).forEach(function (v, k) { data[k] = v; });
+    if (window.swkAttribution) {
+      var src = window.swkAttribution();
+      for (var k in src) data[k] = src[k];
+    }
 
     try {
       var res = await fetch('/api/book', {
@@ -730,6 +761,7 @@ BOOK_SCRIPT = """
       var out = await res.json().catch(function () { return {}; });
 
       if (res.ok) {
+        if (window.swkTrack) window.swkTrack('generate_lead', { form: 'book', format: data.format || '' });
         form.hidden = true;
         status.className = 'alert alert-ok';
         status.textContent = "Thank you — that's with us. You'll hear back within a few days. If it's urgent, email start@techranchaustin.com directly.";

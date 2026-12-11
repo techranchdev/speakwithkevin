@@ -64,6 +64,11 @@ const BOOKING_FIELDS = [
   ["budget", "Budget"],
   ["travel", "Travel covered"],
   ["hoping", "Hoping for"],
+  // Filled in by /analytics.js, not typed by the visitor: how they first
+  // found the site. Kept last so the fields above read the same as before.
+  ["src_source", "Found via"],
+  ["src_campaign", "Campaign"],
+  ["src_landing", "First page"],
 ];
 
 const CAMPFIRE_FIELDS = [

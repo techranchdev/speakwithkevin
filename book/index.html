@@ -6,6 +6,8 @@
 <title>Book Kevin to speak — Kevin Koym</title>
 <meta name="description" content="Tell Kevin Koym about your event — format, city, audience and timing — and start the conversation.">
 <script src="/support.js"></script>
+<script id="hs-script-loader" async defer src="https://js-na2.hs-scripts.com/1639222.js"></script>
+<script src="/analytics.js" defer></script>
 </head>
 <body>
 <x-dc>
@@ -200,6 +202,10 @@
 
     var data = {};
     new FormData(form).forEach(function (v, k) { data[k] = v; });
+    if (window.swkAttribution) {
+      var src = window.swkAttribution();
+      for (var k in src) data[k] = src[k];
+    }
 
     try {
       var res = await fetch('/api/book', {
@@ -210,6 +216,7 @@
       var out = await res.json().catch(function () { return {}; });
 
       if (res.ok) {
+        if (window.swkTrack) window.swkTrack('generate_lead', { form: 'book', format: data.format || '' });
         form.hidden = true;
         status.className = 'alert alert-ok';
         status.textContent = "Thank you — that's with us. You'll hear back within a few days. If it's urgent, email start@techranchaustin.com directly.";
